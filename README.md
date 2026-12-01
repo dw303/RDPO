@@ -8,7 +8,7 @@ On Qwen2.5-7B, RDPO reaches the best average pass@32 over seven QA benchmarks: *
 
 ## Why documents, not text
 
-Earlier work encourages exploration through what the model writes: token-level entropy ([DAPO](https://arxiv.org/abs/2503.14476)), how different the responses read ([DIVER](https://arxiv.org/abs/2509.26209)), bonuses for rarely seen final answers ([Outcome-based Exploration](https://arxiv.org/abs/2509.06941)), or a reward on whether any of k responses is correct ([Pass@k Training](https://arxiv.org/abs/2508.10751)). A search agent only gets new information from the documents it retrieves. Two attempts can be worded differently and still pull up the same document, and then they usually reach the same answer. So we measure diversity over retrieved documents instead.
+Earlier work encourages exploration through what the model writes: token-level entropy ([DAPO](https://arxiv.org/abs/2503.14476)), textual diversity across responses to the same question ([DIVER](https://arxiv.org/abs/2509.26209)), bonuses for rarely seen final answers ([Outcome-based Exploration](https://arxiv.org/abs/2509.06941)), or a reward on whether any of k responses is correct ([Pass@k Training](https://arxiv.org/abs/2508.10751)). A search agent only gets new information from the documents it retrieves. Two attempts can be worded differently and still pull up the same document, and then they usually reach the same answer. So we measure diversity over retrieved documents instead.
 
 Here is an example question: *In what year was the company that operates Rakuten Ichiba founded?*
 
