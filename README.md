@@ -10,9 +10,9 @@ On Qwen2.5-7B, RDPO reaches the best average pass@32 over seven QA benchmarks: *
 
 Earlier work encourages exploration through what the model writes: token-level entropy ([DAPO](https://arxiv.org/abs/2503.14476)), textual diversity across responses to the same question ([DIVER](https://arxiv.org/abs/2509.26209)), bonuses for rarely seen final answers ([Outcome-based Exploration](https://arxiv.org/abs/2509.06941)), or a reward on whether any of k responses is correct ([Pass@k Training](https://arxiv.org/abs/2508.10751)). A search agent only gets new information from the documents it retrieves. Two attempts can be worded differently and still pull up the same document, and then they usually reach the same answer. So we measure diversity over retrieved documents instead.
 
-Here is an example question: *In what year was the company that operates Rakuten Ichiba founded?*
+Example: *In what year was the company that operates Rakuten Ichiba founded?*
 
-**Different reasoning, same document.** The two attempts reason differently, but issue the same first search and get the same document.
+**Different reasoning, same search, same document:**
 
 ```
 <think> Ichiba is mostly used as a mobile app. </think>
@@ -24,7 +24,7 @@ Here is an example question: *In what year was the company that operates Rakuten
 → Doc #172: Rakuten Mobile, Inc. is a Japanese mobile network operator ...
 ```
 
-**Different documents.** The two attempts search for different things from the first step, so they get different documents.
+**Different searches, different documents:**
 
 ```
 <think> I need the company that operates Rakuten Ichiba. </think>
@@ -48,9 +48,7 @@ $$R_i = R_{\text{acc}}(\tau_i) + \mathbb{1}[i \in \mathcal{E}] \cdot \frac{1}{N}
 - $c(d)$: how many attempts in $\mathcal{E}$ retrieved document *d*
 - $N$: how many distinct answer-bearing documents the attempts in $\mathcal{E}$ retrieved
 
-A document that many attempts found is worth little to each of them. A document only one attempt found is worth a lot. Only correct attempts get the bonus, and attempts that go over the search budget get none.
-
-The bonus is also each attempt's Shapley value in a game where a set of attempts scores the number of answer-bearing documents they retrieve together. Dividing by $N$ makes the bonuses in a group add up to 1.
+A document that many attempts found is worth little to each of them. A document only one attempt found is worth a lot.
 
 ## Results
 
@@ -81,18 +79,6 @@ Qwen2.5-7B. pass@k is the chance that at least one of k attempts is correct.
 | Batch Exploration | 0.601 | 0.722 | 0.679 | 0.512 | 0.503 | 0.241 | 0.496 | 0.536 |
 | Pass@k Training | 0.681 | 0.776 | 0.721 | 0.636 | 0.657 | 0.428 | 0.656 | 0.651 |
 | **RDPO** | **0.735** | **0.812** | **0.754** | **0.668** | **0.692** | **0.471** | **0.696** | **0.690** |
-
-On average, every other RL method ends up below the base model at pass@32. RDPO is the only one above it.
-
-**Picking one answer.** In practice you usually need a single answer, so we also check whether the right attempt can be picked. We sample 64 attempts and choose one by majority vote or with an LLM judge. GPT-6-Luna sees all attempts at once and names the correct one. Qwen2.5-72B-Instruct rates each attempt separately, and we keep the one with the highest P(yes).
-
-| Method | pass@1 | maj@64 | Best-of-64 (GPT-6-Luna) | Best-of-64 (Qwen2.5-72B-Instruct) |
-|---|---|---|---|---|
-| GRPO | 0.350 | 0.384 | 0.412 | 0.398 |
-| Pass@k Training | 0.345 | 0.402 | 0.451 | 0.431 |
-| **RDPO** | **0.353** | **0.427** | **0.487** | **0.463** |
-
-**Where the gain comes from.** We split pass@k into two parts. reach@k asks whether any of the k attempts retrieved an answer-bearing document. conv@k asks whether the agent answers correctly once one is retrieved. At k = 32, reach@k goes from 71.2% with GRPO to 91.2% with RDPO, while conv@k barely moves (74.5% vs. 75.3%). RDPO finds the right documents more often. It does not read them any better.
 
 ## Setup
 
