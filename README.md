@@ -12,25 +12,28 @@ Earlier work on exploration measures diversity in what the model writes, from wo
 
 Here is an example question: *In what year was the company that operates Rakuten Ichiba founded?*
 
-**Different reasoning, same document.** Both attempts end up at Doc #172 (Rakuten Mobile).
+**Different reasoning, same document.** The two attempts reason differently, but issue the same first search and get the same document.
 
 ```
-<think> Ichiba is mostly used as a mobile app, so its operator is probably a mobile company. </think>
+<think> Ichiba is mostly used as a mobile app. </think>
 <search> Rakuten Ichiba mobile company </search>
+→ Doc #172: Rakuten Mobile, Inc. is a Japanese mobile network operator ...
 
-<think> Most people shop on Ichiba with their phones. Let me look up the mobile company behind it. </think>
+<think> People shop on Ichiba with their phones. </think>
 <search> Rakuten Ichiba mobile company </search>
+→ Doc #172: Rakuten Mobile, Inc. is a Japanese mobile network operator ...
 ```
 
-**Different documents.** The second document contains the answer.
+**Different documents.** The two attempts search for different things from the first step, so they get different documents.
 
 ```
+<think> I need the company that operates Rakuten Ichiba. </think>
 <search> Operator of Rakuten Ichiba </search>
-Doc #182: Rakuten Ichiba is a Japanese online marketplace operated by Rakuten Group, Inc.
+→ Doc #182: Rakuten Ichiba is a Japanese online marketplace operated by Rakuten Group, Inc.
 
+<think> Let me check the history of Rakuten Ichiba. </think>
 <search> History of Rakuten Ichiba </search>
-Doc #55: Rakuten Ichiba was launched in 1997 by the company now known as Rakuten Group, Inc.,
-         which was founded the same year.
+→ Doc #55: Rakuten Ichiba was launched in 1997 by the company now known as Rakuten Group ...
 ```
 
 ## Reward
