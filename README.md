@@ -1,4 +1,4 @@
-# Diversify What You Observe, Not What You Generate
+# Diversify What You Observe, Not What You Generate: Rethinking Exploration in Agentic RLVR
 
 Code for **RDPO (Retrieval Diversity Policy Optimization)**, submitted to NAACL 2027.
 
